@@ -1,0 +1,24 @@
+{% load static %}  <!-- ← Добавь эту строку в самое начало! -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Polls App{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'polls:index' %}" class="nav-logo">Polls</a>
+            <div class="nav-menu">
+                <a href="{% url 'polls:index' %}" class="nav-link">Home</a>
+                <a href="/admin/" class="nav-link">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>

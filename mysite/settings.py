@@ -138,3 +138,22 @@ if not DEBUG:
             conn_max_age=600
         )
     }
+
+load_dotenv()  # Загружаем переменные из .env
+
+# Безопасный ключ из переменных окружения
+SECRET_KEY = os.getenv('SECRET_KEY', 'fallback-secret-key')
+
+# Домен где будет размещено приложение
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '.pythonanywhere.com']
+
+# Настройки для статических файлов
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+# Настройки для production
+if not DEBUG:
+    # Безопасные настройки для production
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_SSL_REDIRECT = True
